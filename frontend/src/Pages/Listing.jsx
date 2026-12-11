@@ -186,7 +186,7 @@ function Listing() {
             >
               <img
                 className="card-img-top"
-                src="Images/apartment.png"
+                src="Images/sale2.png"
                 alt="Matangi Kiambu 3 Bedroom Home"
                 style={imageStyle}
               />
@@ -247,7 +247,7 @@ function Listing() {
             >
               <img
                 className="card-img-top"
-                src="Images/studios.png"
+                src="Images/sale3.png"
                 alt="Kenol Muranga 3 Bedroom Home"
                 style={imageStyle}
               />
@@ -327,7 +327,7 @@ function Listing() {
             >
               <img
                 className="card-img-top"
-                src="Images/rent4.png"
+                src="Images/rent1.png"
                 alt="The James Westlands"
                 style={imageStyle}
               />

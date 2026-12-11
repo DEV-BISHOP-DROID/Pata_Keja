@@ -99,11 +99,14 @@ function Register() {
               <div className="row g-0">
                 {/* Left Image Panel */}
                 <div className="col-lg-5 d-none d-lg-block position-relative">
-                  <img
-                    src="Images/register-team.png"
-                    alt="Pata Keja team collaborating"
-                    className="w-100 h-100"
-                    style={{ objectFit: "cover", minHeight: "540px" }}
+                 <img
+                        src="/Images/favicon.png"
+                        alt="Pata Keja Logo"
+                        width="110"
+                        height="110"
+                        className="rounded-3"
+                        style={{ objectFit: "cover" }}
+      
                   />
                   <div
                     className="position-absolute bottom-0 start-0 end-0 p-4 text-white"

@@ -1,8 +1,12 @@
 import "./App.css";
 
 import Home from "./Pages/Home";
-{/*import How from "./Pages/How";*/}
-{/*import Safety from "./Pages/Safety";*/}
+{
+  /*import How from "./Pages/How";*/
+}
+{
+  /*import Safety from "./Pages/Safety";*/
+}
 import Listing from "./Pages/Listing";
 import Landlords from "./Pages/Landlords";
 import Register from "./Pages/Register";
@@ -87,7 +91,7 @@ function App() {
               >
                 How It Works
                 </NavLink>*/}
-             {/*} <NavLink
+              {/*} <NavLink
                 className="nav-link fw-medium px-3 py-2 rounded-pill"
                 style={navLinkStyle}
                 to="/safety"
@@ -155,8 +159,8 @@ function App() {
       <main className="flex-grow-1">
         <Routes>
           <Route path="/" element={<Home />} />
-         <Route path="/how" element={<How />} />
-          <Route path="/safety" element={<Safety />} />
+          {/*<Route path="/how" element={<How />} />
+          <Route path="/safety" element={<Safety />} />*/}
           <Route path="/listing" element={<Listing />} />
           <Route path="/landlords" element={<Landlords />} />
           <Route path="/register" element={<Register />} />
