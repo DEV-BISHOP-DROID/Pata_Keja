@@ -186,7 +186,7 @@ function Listing() {
             >
               <img
                 className="card-img-top"
-                src="Images/sale2.png"
+                src="Images/matangi.png"
                 alt="Matangi Kiambu 3 Bedroom Home"
                 style={imageStyle}
               />
@@ -227,9 +227,10 @@ function Listing() {
                     bedroom | 1 bathroom | Gazebo
                   </li>
                 </ul>
-
                 <a
-                  href="#contact-owner"
+                  href="https://wa.me/ 254740383664"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="btn w-100 mt-auto fw-medium"
                   style={buttonStyle}
                 >

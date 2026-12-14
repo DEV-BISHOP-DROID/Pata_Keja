@@ -142,3 +142,103 @@ def login_user(request):
         )
     except Exception as e:
         return JsonResponse({"error": str(e)}, status=400)
+
+
+
+
+def _normalize_phone(raw_phone):
+    digits = "".join(ch for ch in str(raw_phone) if ch.isdigit())
+    return digits[-9:] if len(digits) >= 9 else digits
+
+
+@csrf_exempt
+def landlord_dashboard_data(request):
+    phone = request.GET.get("phone", "").strip()
+    if not phone:
+        return JsonResponse({"error": "Phone number is required."}, status=400)
+
+    phone_key = _normalize_phone(phone)
+
+    landlord = None
+    for reg in registration.objects.all():
+        if _normalize_phone(reg.phone) == phone_key:
+            landlord = reg
+            break
+
+    plan = getattr(landlord, "plan", "Free") if landlord else "Free"
+    plan_limits = {
+        "Free": 3,
+        "Starter": 3,
+        "Pro": 10,
+        "Agency": None,
+    }
+    max_listings = plan_limits.get(plan, 3)
+
+    my_properties = []
+    for prop in Property.objects.all().order_by("-created_at"):
+        if _normalize_phone(prop.contact) == phone_key:
+            my_properties.append({
+                "id": prop.id,
+                "title": prop.title,
+                "property_type": prop.property_type,
+                "location": prop.location,
+                "price": str(prop.price),
+                "contact": prop.contact,
+                "amenities": prop.amenities,
+                "description": prop.description,
+                "image": request.build_absolute_uri(prop.image.url) if prop.image else None,
+                "created_at": prop.created_at.strftime("%d %b %Y"),
+            })
+
+    used_listings = len(my_properties)
+    remaining_listings = (
+        max(0, max_listings - used_listings) if max_listings is not None else None
+    )
+
+    return JsonResponse({
+        "landlord": {
+            "name": f"{landlord.first_name} {landlord.last_name}".strip() if landlord else "Property Owner",
+            "phone": landlord.phone if landlord else phone,
+            "email": landlord.email if landlord else "",
+            "role": landlord.role if landlord else "Landlord",
+            "plan": plan,
+            "max_listings": max_listings,
+            "used_listings": used_listings,
+            "remaining_listings": remaining_listings,
+        },
+        "properties": my_properties,
+    })
+
+
+@csrf_exempt
+def update_property_price(request, prop_id):
+    if request.method not in ["POST", "PATCH"]:
+        return JsonResponse({"error": "Method not allowed."}, status=405)
+
+    try:
+        prop = Property.objects.get(id=prop_id)
+        data = json.loads(request.body)
+        raw_price = str(data.get("price", "")).replace(",", "").strip()
+        prop.price = Decimal(raw_price)
+        prop.save()
+        return JsonResponse({"message": "Rent updated!", "price": str(prop.price)})
+    except Property.DoesNotExist:
+        return JsonResponse({"error": "Property not found."}, status=404)
+    except (InvalidOperation, ValueError):
+        return JsonResponse({"error": "Enter a valid numeric amount."}, status=400)
+
+
+@csrf_exempt
+def delete_property(request, prop_id):
+    if request.method not in ["DELETE", "POST"]:
+        return JsonResponse({"error": "Method not allowed."}, status=405)
+
+    try:
+        prop = Property.objects.get(id=prop_id)
+        prop.delete()
+        return JsonResponse({"message": "Property deleted!"})
+    except Property.DoesNotExist:
+        return JsonResponse({"error": "Property not found."}, status=404)
+
+
+

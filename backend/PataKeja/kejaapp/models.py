@@ -22,6 +22,9 @@ class Property(models.Model):
     description = models.TextField(blank=True, default="")
     image = models.ImageField(upload_to="properties/")
     created_at = models.DateTimeField(auto_now_add=True)
+    
+    
+
 
 
 

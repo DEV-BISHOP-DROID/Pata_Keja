@@ -16,9 +16,19 @@ Including another URLconf
 """
 from django.contrib import admin  # type: ignor e
 from django.urls import path, include # type: ignore
+from django.conf import settings
+from django.conf.urls.static import static
+from kejaapp import views
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('kejaapp.urls')),
-     path('api/mpesa/', include('payments.urls'))
+    path('api/mpesa/', include('payments.urls')),
+    path("api/dashboard/", views.landlord_dashboard_data, name="landlord_dashboard_data"),
+    path("api/properties/<int:prop_id>/update/", views.update_property_price, name="update_property_price"),
+    path("api/properties/<int:prop_id>/delete/", views.delete_property, name="delete_property"),
+
 ]
+
+

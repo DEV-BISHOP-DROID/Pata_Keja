@@ -621,7 +621,7 @@ function Landlords() {
                       id="title"
                       name="title"
                       className="form-control"
-                      placeholder="e.g. Spacious 1 Bedroom Apartment"
+                      placeholder="e.g. The James apartments"
                       style={inputStyle}
                       required
                     />
@@ -686,7 +686,7 @@ function Landlords() {
                       Monthly Rent (KES)
                     </label>
                     <input
-                      type="number"
+                      type="text"
                       id="price"
                       name="price"
                       className="form-control"
